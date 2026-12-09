@@ -32,7 +32,7 @@ body {
 
 #titulo {
 
-    color: blue;
+    color: red;
     font-size: 25px;
     margin: 10px auto;
 
@@ -42,7 +42,16 @@ main {
 
     flex: 1;
     display: flex;
+    flex-direction: column;
+
+}
+
+#info {
+
+    flex: 1;
+    display: flex;
     flex-direction: row;
+    justify-content: center;
     align-items: flex-start;
 
 }
@@ -60,7 +69,7 @@ section {
 
 }
 
-#headers {
+.headers {
 
     display: flex;
     flex-direction: row;
@@ -70,13 +79,90 @@ section {
 
 }
 
+#titulotarefas {
+
+    margin: 10px 0px 10px 10px;
+    font-size: 20px;
+
+}
+
+nav {
+
+    flex: 1;
+
+}
+
+.listatarefa {
+
+    background-color: grey;
+    margin: auto;
+    width: 180px;
+    height: 40px;
+    cursor: pointer;
+    border-radius: 20px;
+
+}
+
+.nomelistatarefa {
+
+    text-align: center;
+    padding-top: 10px;
+    color: darkblue;
+
+}
+
+#analisador {
+
+    text-align: center;
+
+}
+
+#login {
+
+    background-color: black;
+    width: 50px;
+    height: 50px;
+    margin: 0px 10px 10px auto;
+    cursor: pointer;
+    border-radius: 50px;
+
+}
+
+#loginnome {
+
+    color: white;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 25px;
+
+}
+
+#login:hover {
+
+    background-color: rgb(39, 39, 39);
+    width: 40px;
+    height: 40px;
+    margin: 0px 13px 13px auto;
+    cursor: pointer;
+    border-radius: 50px;
+    color: rgb(167, 164, 164);
+
+}
+
+#login:hover #loginnome {
+
+    color: rgb(141, 139, 139);
+    margin-top: 6px;
+
+}
+
 .titulos {
 
     font-size: 22px;
 
 }
 
-.addmais {
+#addmais {
 
     background-color: blue;
     cursor: pointer;
@@ -84,6 +170,32 @@ section {
     border: 0px;
     border-radius: 5px;
     color: white;
+    font-size: 20px;
+    position: absolute;
+    bottom: 50px;
+    right: 50px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+
+}
+
+#mais {
+
+    margin-left: 3px;
+    font-size: 35px;
+
+}
+
+#addmais:hover {
+
+    background-color: rgb(4, 4, 155);
+
+}
+
+#addmais:hover #mais {
+
+    color: rgb(107, 106, 106);
 
 }
 
@@ -103,5 +215,42 @@ section {
     border-radius: 10px;
     background-color: white;
     cursor: grab;
+
+}
+
+.titulolista {
+
+    font-size: 22px; 
+    margin: 10px;
+
+}
+
+.divlista {
+
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-between;
+
+}
+
+.autor {
+
+    font-size: 15px; 
+    margin: 10px 0px 0px 10px;
+
+}
+
+.prioridade {
+
+    font-size: 16px; 
+    margin-left: 10px;
+
+}
+
+footer {
+
+    margin:  0px auto 5px auto;
+    text-align: center;
+    font-size: 20px;
 
 }
