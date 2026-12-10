@@ -251,6 +251,108 @@ nav {
 
 }
 
+#modalTarefa {
+
+    border-radius: 12px;
+    width: 500px;
+    height: 300px;
+    position: absolute;
+    margin: 200px auto;
+
+}
+
+#modalTarefa::backdrop {
+
+    background-color: rgba(0, 0, 0, 0.6);
+
+}
+
+#formTarefa {
+
+    height: 100%;
+    display: flex;
+
+}
+
+#titulomodal {
+
+    margin: 10px 0px 10px 10px;
+
+}
+
+.horizontal {
+
+    display: flex;
+    flex-direction: row;
+    height: 100%;
+    margin-left: 70px;
+
+}
+
+.vertical {
+
+    display: flex;
+    flex-direction: column;
+    width: 100px;
+    height: 100%;
+
+}
+
+label {
+
+    font-size: 18px;
+    margin-left: 15px;
+    width: 80px;
+
+}
+
+input {
+
+    width: 150px;
+    padding: 5px;
+    margin: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid black;
+
+}
+
+select {
+
+    width: 150px;
+    padding: 5px;
+    margin: 10px 0px 10px 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid black;
+
+}
+
+textarea {
+
+    width: 200px;
+    height: 200px;
+    padding: 5px;
+    margin: 10px 0px 10px 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 1px solid black;
+
+}
+
+#formbotao {
+
+    width: 70px;
+    height: 30px;
+    border: none;
+    border-radius: 10px;
+    background-color: blue;
+    margin-left: 10px;
+    cursor: pointer;
+    color: white;
+
+}
+
 footer {
 
     margin:  0px auto 5px auto;

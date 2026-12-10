@@ -14,22 +14,22 @@
 
     <main>
 
-        <div class="login">
+        <form class="login">
 
             <h2>Esquecia a Senha</h2>
 
-            <input type="text" placeholder="Nome completo"/>
-            <input type="password" placeholder="Senha"/>
+            <input type="text" placeholder="Nome completo" minlength="3" maxlength="50" required/>
+            <input type="password" placeholder="Senha" minlength="3" maxlength="20" required/>
 
             <div id="botaodiv">
 
-                <input style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" >
+                <input style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" minlength="3" maxlength="50" required>
 
                 <button>Mudar</button>
 
             </div>
 
-        </div>
+        </form>
 
         
 

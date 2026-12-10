@@ -110,6 +110,51 @@
         <footer>Andrei SR</footer>
 
     </main>
+
+    <dialog id="modalTarefa">
+
+        <h2 id="titulomodal">Adicionar tarefa</h2>
+
+        <form id="formTarefa">
+
+            <div class="vertical">
+
+                <label for="nometarefa">Titulo</label>
+                <input type="text" id="nometarefa" required>
+
+                <label>Prioridade</label>
+
+                <select name="prioridade" id="prioridade">
+
+                    <option value="alta">Alta</option>
+
+                    <option value="media">Média</option>
+
+                    <option value="baixa">Baixa</option>
+
+                </select>
+
+                <label>Prazo</label>
+
+                <input type="date" name="data" id="prazo">
+
+                <button id="formbotao">Enviar</button>
+
+            </div>
+
+            <div class="horizontal">
+
+                <label for="descricao">Descrição</label>
+
+                <textarea name="descricao" id="descricao"></textarea>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <script src="backend.js"></script>
     
 </body>
 </html>
