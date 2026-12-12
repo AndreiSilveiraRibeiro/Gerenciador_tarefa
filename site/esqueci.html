@@ -4,7 +4,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Esquecia a Senha</title>
+    <title>Recuperar</title>
     <link rel="stylesheet" href="estilo/esqueci.css">
 
 </head>
@@ -16,16 +16,16 @@
 
         <form class="login">
 
-            <h2>Esquecia a Senha</h2>
+            <h2>Esqueci a Senha</h2>
 
-            <input type="text" placeholder="Nome completo" minlength="3" maxlength="50" required/>
-            <input type="password" placeholder="Senha" minlength="3" maxlength="20" required/>
+            <input id="nomecompleto" type="text" placeholder="Nome completo" minlength="3" maxlength="50" required/>
+            <input id="senha" type="password" placeholder="Senha" minlength="6" maxlength="20" required/>
 
             <div id="botaodiv">
 
-                <input style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" minlength="3" maxlength="50" required>
+                <input id="repetirsenha" style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" minlength="6" maxlength="50" required>
 
-                <button>Mudar</button>
+                <button id="botaoesqueci" type="button">Mudar</button>
 
             </div>
 
@@ -34,6 +34,8 @@
         
 
     </main>
+
+    <script src="backend.js" defer></script>
     
 </body>
 </html>

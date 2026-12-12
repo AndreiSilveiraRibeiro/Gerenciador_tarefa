@@ -18,14 +18,14 @@
 
             <h2>Registrar</h2>
 
-            <input type="text" placeholder="Nome completo" minlength="3" maxlength="50" required/>
-            <input type="password" placeholder="Senha" minlength="3" maxlength="20" required/>
+            <input id="nomecompleto" type="text" placeholder="Nome completo" minlength="3" maxlength="50" required/>
+            <input id="senha" type="password" placeholder="Senha" minlength="6" maxlength="20" required/>
 
             <div id="botaodiv">
 
-                <input style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" minlength="3" maxlength="50" required>
+                <input id="repetirsenha" style="margin: 0px 30px 10px 88px;" type="password" placeholder="Repetir Senha" minlength="6" maxlength="50" required>
 
-                <button>Registrar</button>
+                <button id="botaoregistrar" type="button">Registrar</button>
 
             </div>
 
@@ -34,6 +34,8 @@
         
 
     </main>
+
+    <script src="backend.js" defer></script>
     
 </body>
 </html>
