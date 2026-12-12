@@ -2,22 +2,12 @@ const botaoentrar = document.querySelector("#botaoentrar")
 const botaoregistrar = document.querySelector("#botaoregistrar")
 const botaoesqueci = document.querySelector("#botaoesqueci")
 
-function login() {
+async function login() {
 
     const nomecompleto = document.querySelector("#nomecompleto").value;
     const inputnome = document.querySelector("#nomecompleto")
     const senha = document.querySelector("#senha").value
     const inputsenha = document.querySelector("#senha")
-    
-    if (nomecompleto <= 2) {
-
-        alert("Digite algo no campo do nome!")
-
-        inputnome.focus()
-
-        return;
-
-    }
 
     if (!/^[a-zA-ZÀ-ÿ]{3,}(?:\s+[a-zA-ZÀ-ÿ]{2,})+$/.test(nomecompleto)) {
         
@@ -44,7 +34,7 @@ function login() {
 
 }
 
-function registrar() {
+async function registrar() {
 
     const nomecompleto = document.querySelector("#nomecompleto").value
     const inputnome = document.querySelector("#nomecompleto")
@@ -52,16 +42,6 @@ function registrar() {
     const inputsenha = document.querySelector("#senha")
     const repetir = document.querySelector("#repetirsenha").value
     const inputrepetir = document.querySelector("#repetirsenha")
-
-    if (nomecompleto.length <= 2) {
-
-        alert("Digite algo no campo do nome!")
-
-        inputnome.focus()
-
-        return;
-
-    }
 
     if (!/^[a-zA-ZÀ-ÿ]{3,}(?:\s+[a-zA-ZÀ-ÿ]{2,})+$/.test(nomecompleto)) {
         
@@ -103,11 +83,43 @@ function registrar() {
 
     }
 
-    alert(`${nomecompleto}, ${senha}, ${repetir}`)
+    const resposta = await fetch("http://127.0.0.1:5000/registrar", {
+
+        method: 'POST',
+
+        headers: {
+
+            'Content-Type': "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            nome: nomecompleto,
+            senha: senha
+
+        })
+
+    })
+
+    const dados = await resposta.json();
+
+    if (!resposta.ok) {
+
+        alert(dados.erro)
+        return
+
+    }
+
+    alert("Sucesso", dados.mensagem)
+
+    inputnome.value = ''
+    inputsenha.value = ''
+    inputrepetir.value = ''
 
 }
 
-function recuperar () {
+async function recuperar () {
 
     const nomecompleto = document.querySelector("#nomecompleto").value
     const inputnome = document.querySelector("#nomecompleto")
@@ -115,16 +127,6 @@ function recuperar () {
     const inputsenha = document.querySelector("#senha")
     const repetir = document.querySelector("#repetirsenha").value
     const inputrepetir = document.querySelector("#repetirsenha")
-
-    if (nomecompleto.length <= 3) {
-
-        alert("Digite algo no campo do nome e mais de 2 caracteres!")
-        
-        inputnome.focus()
-        
-        return;
-
-    }
 
     if (!/^[a-zA-ZÀ-ÿ]{3,}(?:\s+[a-zA-ZÀ-ÿ]{2,})+$/.test(nomecompleto)) {
         
@@ -172,18 +174,18 @@ function recuperar () {
 
 if (botaoentrar) {
 
-    botaoentrar.addEventListener("click", login)
+    botaoentrar.addEventListener("click", () => login())
 
 }
 
 if (botaoregistrar) {
 
-    botaoregistrar.addEventListener("click", registrar)
+    botaoregistrar.addEventListener("click", () => registrar())
 
 }
 
 if (botaoesqueci) {
 
-    botaoesqueci.addEventListener("click", recuperar)
+    botaoesqueci.addEventListener("click", () => recuperar())
 
 }
