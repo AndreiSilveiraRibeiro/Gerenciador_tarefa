@@ -1,6 +1,7 @@
 const botaoentrar = document.querySelector("#botaoentrar")
 const botaoregistrar = document.querySelector("#botaoregistrar")
 const botaoesqueci = document.querySelector("#botaoesqueci")
+const botaorecuperar = document.querySelector("#botaorecuperar")
 
 async function login() {
 
@@ -11,7 +12,7 @@ async function login() {
 
     if (!/^[a-zA-ZÀ-ÿ]{3,}(?:\s+[a-zA-ZÀ-ÿ]{2,})+$/.test(nomecompleto)) {
         
-        alert("Nome errado!")
+        alert("Nome no formato errado!")
 
         inputnome.focus()
 
@@ -29,8 +30,38 @@ async function login() {
 
     }
 
-    alert(`${nomecompleto}, ${senha}`);
+    const resposta = await fetch("http://127.0.0.1:5000/login", {
 
+        method: 'POST',
+
+        headers: {
+
+            'Content-Type': 'application/json'
+
+        },
+
+        body: JSON.stringify({
+
+            nome: nomecompleto,
+            senha: senha
+
+        })
+
+    })
+
+    const dados = await resposta.json()
+
+    if (!resposta.ok) {
+
+        alert(dados.erro)
+        return
+
+    }
+
+    alert(dados.msg)
+    inputnome.value = ''
+    inputsenha.value = ''
+        
 
 }
 
@@ -42,6 +73,8 @@ async function registrar() {
     const inputsenha = document.querySelector("#senha")
     const repetir = document.querySelector("#repetirsenha").value
     const inputrepetir = document.querySelector("#repetirsenha")
+    const email = document.querySelector("#email").value
+    const inputemail = document.querySelector("#email")
 
     if (!/^[a-zA-ZÀ-ÿ]{3,}(?:\s+[a-zA-ZÀ-ÿ]{2,})+$/.test(nomecompleto)) {
         
@@ -83,6 +116,12 @@ async function registrar() {
 
     }
 
+    if (!/@/) {
+
+        alert("Formato de email errado!")
+
+    }
+
     const resposta = await fetch("http://127.0.0.1:5000/registrar", {
 
         method: 'POST',
@@ -111,7 +150,7 @@ async function registrar() {
 
     }
 
-    alert("Sucesso", dados.mensagem)
+    alert(dados.mensagem)
 
     inputnome.value = ''
     inputsenha.value = ''
@@ -120,6 +159,52 @@ async function registrar() {
 }
 
 async function recuperar () {
+
+    const email = document.querySelector("#email").value
+    const inputemail = document.querySelector("#email")
+    
+    if (!/^[a-zA-Z0-9._%+-]+@[a-z]{2,}\.com/.test(email)) {
+
+        alert('Email no formato errado!')
+
+        return;
+
+    }
+
+    const resposta = await fetch("http://127.0.0.1:5000/recuperar", {
+
+        method: 'POST',
+
+        headers: {
+
+            "Content-Type": "application/json"
+
+        },
+
+        body: JSON.stringify({
+
+            email: email
+
+        })
+
+    })
+
+    const dados = await resposta.json()
+
+    if (!resposta.ok) {
+
+        alert(dados.erro)
+        return
+
+    }
+
+    alert(dados.msg)
+
+    email = ''
+
+}
+
+async function esqueci () {
 
     const nomecompleto = document.querySelector("#nomecompleto").value
     const inputnome = document.querySelector("#nomecompleto")
@@ -186,6 +271,12 @@ if (botaoregistrar) {
 
 if (botaoesqueci) {
 
-    botaoesqueci.addEventListener("click", () => recuperar())
+    botaoesqueci.addEventListener("click", () => esqueci())
+
+}
+
+if (botaorecuperar) {
+
+    botaorecuperar.addEventListener("click", () => recuperar())
 
 }
