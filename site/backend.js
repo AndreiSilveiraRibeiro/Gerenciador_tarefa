@@ -135,7 +135,8 @@ async function registrar() {
         body: JSON.stringify({
 
             nome: nomecompleto,
-            senha: senha
+            senha: senha,
+            email: email
 
         })
 
@@ -155,6 +156,7 @@ async function registrar() {
     inputnome.value = ''
     inputsenha.value = ''
     inputrepetir.value = ''
+    inputemail.value = ''
 
 }
 

@@ -70,6 +70,7 @@ def registrar():
 
     nome = dados.get('nome')
     senha = dados.get('senha')
+    email
 
     if not isinstance(nome, str) or not nome:
 
@@ -110,7 +111,7 @@ def registrar():
 
             senha_hash = bcrypt.hashpw(senha.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
-            cursor.execute("INSERT INTO usuarios(nome, senha) VALUE (%s, %s)", (nome.upper(), senha_hash))
+            cursor.execute("INSERT INTO usuarios(nome, senha, email) VALUE (%s, %s)", (nome.upper(), senha_hash, email))
             conn.commit()
 
             return jsonify({'mensagem': 'Usuario registrado com sucesso!'}), 201
