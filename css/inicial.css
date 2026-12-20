@@ -1,0 +1,100 @@
+@charset "utf-8";
+
+* {
+
+    padding: 0px;
+    margin: 0px;
+
+}
+
+body {
+
+    height: 100vh;
+    background-color: rgb(27, 27, 27);
+    display: flex;
+
+}
+
+header {
+
+    background-color: rgb(43, 42, 42);
+    border-right: 1px solid rgb(80, 79, 79);
+    width: 220px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+}
+
+#tirarheader {
+
+    background-color: rgb(70, 69, 69);
+    border: none;
+    margin: 10px 0px 0px 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 80px;
+
+}
+
+#maininico {
+
+    margin: auto;
+    width: 100%;
+
+}
+
+#divprojeto {
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+
+}
+
+#tituloprojetos {
+
+    color: white;
+    margin: 12px 0px 0px 10px;
+    font-size: 18px;
+
+}
+
+#criartarefa {
+
+    background-color: rgb(70, 69, 69);
+    border: none;
+    margin: 10px 10px 0px 0px;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+
+}
+
+.botaorprojetos {
+
+    background-color: rgb(43, 42, 42);
+    border: none;
+    width: 200px;
+    padding: 8px;
+    border-radius: 10px;
+    margin: 5px 5px;
+    cursor: pointer;
+    font-size: 14px;
+    color: rgb(196, 195, 195);
+
+}
+
+.botaorprojetos:hover {
+
+    background-color: rgb(70, 69, 69);
+
+}
+
+li {
+
+    list-style: none;
+
+}
